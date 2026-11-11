@@ -2,6 +2,7 @@ package com.example.testes.teste_automatizado.resources;
 
 
 import com.example.testes.teste_automatizado.Services.Imple.UserServiceImple;
+import com.example.testes.teste_automatizado.domain.Dto.UserDtoResposta;
 import com.example.testes.teste_automatizado.domain.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +19,7 @@ public class UserResouces {
     private UserServiceImple userService;
 
     @GetMapping(value = "/{id}")
-    public ResponseEntity<User> findById(@PathVariable Integer id ) {
+    public ResponseEntity<UserDtoResposta> findById(@PathVariable Integer id ) {
 
         return ResponseEntity.ok().body(userService.findById(id));
     }
