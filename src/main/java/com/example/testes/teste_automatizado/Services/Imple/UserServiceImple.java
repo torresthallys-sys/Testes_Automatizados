@@ -5,6 +5,7 @@ import com.example.testes.teste_automatizado.Services.UserService;
 import com.example.testes.teste_automatizado.domain.Dto.UserDto;
 import com.example.testes.teste_automatizado.domain.Dto.UserDtoResposta;
 import com.example.testes.teste_automatizado.domain.User;
+import com.example.testes.teste_automatizado.exeptions.Email_already_registered;
 import com.example.testes.teste_automatizado.exeptions.ObjectNotFoundExpetion;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -35,11 +36,19 @@ public class UserServiceImple implements UserService {
 
     @Override
     public UserDtoResposta save(UserDto userDto) {
-        User user = new User();
+       Optional<User> user = userRepository.findByEmail(userDto.email());
 
-        user.setNome(userDto.nome());
-        user.setEmail(userDto.email());
-        user = userRepository.save(user);
-        return new UserDtoResposta(user.getNome(), user.getEmail());
+        if (user.isPresent()) {
+            throw new Email_already_registered("Email já cadastrado");
+        }
+
+        User usuario = new User();
+        usuario.setNome(userDto.nome());
+        usuario.setEmail(userDto.email());
+        usuario.setSenha(userDto.senha());
+
+        userRepository.save(usuario);
+
+        return new UserDtoResposta(userDto.nome(), userDto.email());
     }
 }

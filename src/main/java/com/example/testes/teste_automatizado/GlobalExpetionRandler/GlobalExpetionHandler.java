@@ -1,5 +1,6 @@
 package com.example.testes.teste_automatizado.GlobalExpetionRandler;
 
+import com.example.testes.teste_automatizado.exeptions.Email_already_registered;
 import com.example.testes.teste_automatizado.exeptions.EstandarError.EstandarError;
 import com.example.testes.teste_automatizado.exeptions.ObjectNotFoundExpetion;
 import jakarta.servlet.http.HttpServletRequest;
@@ -21,10 +22,14 @@ public class GlobalExpetionHandler {
     return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
 
     }
+    @ExceptionHandler(Email_already_registered.class)
+    public ResponseEntity<EstandarError> emailAlreadyRegistered (Email_already_registered ex, HttpServletRequest request) {
 
+    EstandarError error = new EstandarError(LocalDate.now(), HttpStatus.CONFLICT.value(), ex.getMessage(), request.getRequestURI());
 
+    return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
 
-
+    }
 
 
 
