@@ -9,6 +9,7 @@ public class TesteAutomatizacaoApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(TesteAutomatizacaoApplication.class, args);
+
     }
 
 }

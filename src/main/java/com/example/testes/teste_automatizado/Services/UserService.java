@@ -9,7 +9,8 @@ public interface UserService {
 
     UserDtoResposta findById(Integer id);
     List<UserDtoResposta> findAll();
-    UserDtoResposta save(UserDto userDto);
+    UserDtoResposta create(UserDto userDto);
+    UserDtoResposta update(UserDto userDto, Integer id);
 
 
 }

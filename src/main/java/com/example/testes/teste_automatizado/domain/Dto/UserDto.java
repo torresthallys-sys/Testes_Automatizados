@@ -10,7 +10,6 @@ public record UserDto(
     String nome,
 
     @NotBlank
-
     Integer senha,
 
     @NotBlank
