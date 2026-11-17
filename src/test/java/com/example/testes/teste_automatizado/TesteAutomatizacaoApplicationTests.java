@@ -45,5 +45,11 @@ class TesteAutomatizacaoApplicationTests {
 
         assertEquals(200, client.send(request, HttpResponse.BodyHandlers.discarding()).statusCode());
     }
+    @Test
+    void main ()  {
+
+        TesteAutomatizacaoApplication.main(new String[] {});
+    }
+
 
 }
