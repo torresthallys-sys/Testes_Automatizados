@@ -14,7 +14,6 @@ public record UserDto(
 
     @NotBlank
     @Email
-
     String email
 ) {
 
