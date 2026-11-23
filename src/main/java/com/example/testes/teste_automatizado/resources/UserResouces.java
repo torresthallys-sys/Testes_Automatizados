@@ -24,7 +24,7 @@ public class UserResouces {
         return ResponseEntity.ok().body(userService.findById(id));
     }
     @GetMapping
-    public ResponseEntity<List<UserDtoResposta>> findAll() {
+    public ResponseEntity<List<UserDtoResposta>> findAll()  {
         return ResponseEntity.ok().body(userService.findAll());
     }
 

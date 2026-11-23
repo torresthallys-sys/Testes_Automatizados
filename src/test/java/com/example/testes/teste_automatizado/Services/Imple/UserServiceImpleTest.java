@@ -3,6 +3,7 @@ package com.example.testes.teste_automatizado.Services.Imple;
 import com.example.testes.teste_automatizado.Repository.UserRepository;
 import com.example.testes.teste_automatizado.domain.Dto.UserDtoResposta;
 import com.example.testes.teste_automatizado.domain.User;
+import com.example.testes.teste_automatizado.exeptions.ObjectNotFoundExpetion;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -46,6 +47,26 @@ class UserServiceImpleTest {
         Assertions.assertEquals("torres", resposta.getNome());
         Assertions.assertEquals("torrestt@gmail.com", resposta.getEmail());
     }
+
+    @Test
+    void Usernotfound() {
+
+        when(userRepository.findById(Mockito.anyInt())).thenThrow(new ObjectNotFoundExpetion("Objeto não encontrado"));
+
+        try {
+            userServiceImple.findById(1);
+
+        } catch (Exception ex) {
+
+            Assertions.assertEquals(ObjectNotFoundExpetion.class, ex.getClass());
+            Assertions.assertEquals("Objeto não encontrado", ex.getMessage());
+        }
+
+
+
+    }
+
+
 
     @Test
     void findAll() {
