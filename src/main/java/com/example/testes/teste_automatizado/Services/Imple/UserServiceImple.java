@@ -40,7 +40,7 @@ public class UserServiceImple implements UserService {
        Optional<User> user = userRepository.findByEmail(userDto.email());
 
         if (user.isPresent()) {
-            throw new Email_already_registered("Email já cadastrado");
+            throw new Email_already_registered("Email ja cadastrado");
         }
 
         User usuario = new User();
