@@ -119,33 +119,17 @@ class UserServiceImpleTest {
     Assertions.assertEquals(UserDtoResposta.class, resposta.getClass());
     Assertions.assertEquals("torres", resposta.getNome());
     Assertions.assertEquals("torrestt@gmail.com", resposta.getEmail());
-
-
-
-
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     @Test
-    void update() {
-    }
+    void testeupdatusernaoencontrado () {
 
+        when(userRepository.findById(1)).thenReturn(Optional.empty());
+
+        Exception ex = Assertions.assertThrows(ObjectNotFoundExpetion.class, () -> userServiceImple.update(userDto,1));
+
+        Assertions.assertEquals("Objeto não encontrado", ex.getMessage());
+    }
     @Test
     void delete() {
     }
