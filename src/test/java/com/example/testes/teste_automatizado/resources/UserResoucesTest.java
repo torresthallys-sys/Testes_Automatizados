@@ -1,7 +1,6 @@
 package com.example.testes.teste_automatizado.resources;
 
 import com.example.testes.teste_automatizado.Services.Imple.UserServiceImple;
-import com.example.testes.teste_automatizado.Services.UserService;
 import com.example.testes.teste_automatizado.domain.Dto.UserDto;
 import com.example.testes.teste_automatizado.domain.Dto.UserDtoResposta;
 import com.example.testes.teste_automatizado.domain.User;
@@ -11,8 +10,15 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 
 import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.when;
 
 
 @SpringBootTest
@@ -24,10 +30,7 @@ class UserResoucesTest {
     @Mock
     private UserServiceImple userServiceImple;
 
-    @Mock
-    private UserService userService;
 
-    private UserDto userDto;
     private UserDtoResposta userDtoResposta;
     private User user;
 
@@ -39,6 +42,16 @@ class UserResoucesTest {
 
     @Test
     void findById() {
+
+        when(userServiceImple.findById(anyInt())).thenReturn(userDtoResposta);
+
+        ResponseEntity<UserDtoResposta> response = userResouces.findById(1);
+
+        assertNotNull(response);
+        assertNotNull(response.getBody());
+        assertEquals(ResponseEntity.class, response.getClass());
+        assertEquals(userDtoResposta, response.getBody());
+        assertEquals(HttpStatus.OK, response.getStatusCode());
     }
 
     @Test
@@ -67,6 +80,9 @@ class UserResoucesTest {
         user.setSenha(123);
 
         Optional<User> optionalUser = Optional.of(user);
+
+
+        userDtoResposta = new UserDtoResposta(user.getNome(), user.getEmail());
     }
 
 
