@@ -143,6 +143,24 @@ class UserServiceImpleTest {
 
     }
 
+    @Test
+    void deletenotfound() {
+
+        when(userRepository.findById(1)).thenThrow(new ObjectNotFoundExpetion("Objeto não encontrado"));
+
+        try {
+            userServiceImple.delete(1);
+
+        } catch (Exception ex) {
+
+            Assertions.assertEquals(ObjectNotFoundExpetion.class, ex.getClass());
+            Assertions.assertEquals("Objeto não encontrado", ex.getMessage());
+
+
+        }
+    }
+
+
     private void startuser() {
 
         user = new User();
