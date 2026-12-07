@@ -18,7 +18,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import java.util.List;
 import java.util.Optional;
 
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @SpringBootTest
 class UserServiceImpleTest {
@@ -95,7 +95,7 @@ class UserServiceImpleTest {
     }
 
     @Test
-    void Useralreadyregistered () {
+    void Useralreadyregistered() {
         startuserdto();
 
         when(userRepository.findByEmail(Mockito.anyString())).thenReturn(Optional.of(user));
@@ -106,50 +106,57 @@ class UserServiceImpleTest {
     }
 
     @Test
-    void testUpdate () {
+    void Update() {
 
-    startuserdto();
+        startuserdto();
 
-    when(userRepository.findById(1)).thenReturn(Optional.of(user));
-    when(userRepository.save(Mockito.any(User.class))).thenReturn(user);
+        when(userRepository.findById(1)).thenReturn(Optional.of(user));
+        when(userRepository.save(Mockito.any(User.class))).thenReturn(user);
 
-    UserDtoResposta resposta = userServiceImple.update(userDto,1);
+        UserDtoResposta resposta = userServiceImple.update(userDto, 1);
 
-    Assertions.assertNotNull(resposta);
-    Assertions.assertEquals(UserDtoResposta.class, resposta.getClass());
-    Assertions.assertEquals("torres", resposta.getNome());
-    Assertions.assertEquals("torrestt@gmail.com", resposta.getEmail());
+        Assertions.assertNotNull(resposta);
+        Assertions.assertEquals(UserDtoResposta.class, resposta.getClass());
+        Assertions.assertEquals("torres", resposta.getNome());
+        Assertions.assertEquals("torrestt@gmail.com", resposta.getEmail());
     }
 
     @Test
-    void testeupdatusernaoencontrado () {
+    void testeupdatusernaoencontrado() {
 
         when(userRepository.findById(1)).thenReturn(Optional.empty());
 
-        Exception ex = Assertions.assertThrows(ObjectNotFoundExpetion.class, () -> userServiceImple.update(userDto,1));
+        Exception ex = Assertions.assertThrows(ObjectNotFoundExpetion.class, () -> userServiceImple.update(userDto, 1));
 
         Assertions.assertEquals("Objeto não encontrado", ex.getMessage());
     }
+
     @Test
     void delete() {
+
+        startuser();
+
+        when(userRepository.findById(1)).thenReturn(Optional.of(user));
+        userServiceImple.delete(1);
+        verify(userRepository,times(1)).delete(user);
+
+
     }
 
     private void startuser() {
 
-         user = new User();
+        user = new User();
 
-         user.setId(1);
-         user.setEmail("torrestt@gmail.com");
-         user.setNome("torres");
-         user.setSenha(123);
+        user.setId(1);
+        user.setEmail("torrestt@gmail.com");
+        user.setNome("torres");
+        user.setSenha(123);
 
         Optional<User> optionalUser = Optional.of(user);
     }
-    private void startuserdto () {
-        userDto = new UserDto("torres",123, "torrestt@gmail.com");
 
-
-
+    private void startuserdto() {
+        userDto = new UserDto("torres", 123, "torrestt@gmail.com");
 
 
     }
