@@ -1,8 +1,7 @@
 package com.example.testes.teste_automatizado.resources;
 
 
-import
-        com.example.testes.teste_automatizado.Services.Imple.UserServiceImple;
+import com.example.testes.teste_automatizado.Services.Imple.UserServiceImple;
 import com.example.testes.teste_automatizado.domain.Dto.UserDto;
 import com.example.testes.teste_automatizado.domain.Dto.UserDtoResposta;
 import org.springframework.beans.factory.annotation.Autowired;
