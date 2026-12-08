@@ -18,19 +18,23 @@ public class UserController {
     private UserServiceImple userService;
 
     @GetMapping(value = "/{id}")
-    public ResponseEntity<UserDtoResposta> findById(@PathVariable Integer id ) {
+    public ResponseEntity<UserDtoResposta> findById(@PathVariable Integer id) {
 
         return ResponseEntity.ok().body(userService.findById(id));
     }
+
     @GetMapping
-    public ResponseEntity<List<UserDtoResposta>> findAll()  {
+    public ResponseEntity<List<UserDtoResposta>> findAll() {
         return ResponseEntity.ok().body(userService.findAll());
     }
+
 
     @PostMapping
     public ResponseEntity<UserDtoResposta> save(@RequestBody UserDto userDto) {
         return ResponseEntity.status(201).body(userService.create(userDto));
     }
+
+
     @PutMapping(value = "/{id}")
     public ResponseEntity<String> update(@PathVariable Integer id, @RequestBody UserDto userDto) {
 
@@ -44,9 +48,6 @@ public class UserController {
         userService.delete(id);
         return ResponseEntity.status(200).body("Usuario deletado com sucesso");
     }
-
-
-
 
 
 }

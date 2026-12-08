@@ -1,6 +1,7 @@
 package com.example.testes.teste_automatizado.resources;
 
 import com.example.testes.teste_automatizado.Services.Imple.UserServiceImple;
+import com.example.testes.teste_automatizado.domain.Dto.UserDto;
 import com.example.testes.teste_automatizado.domain.Dto.UserDtoResposta;
 import com.example.testes.teste_automatizado.domain.User;
 import jakarta.validation.constraints.Email;
@@ -16,13 +17,11 @@ import org.springframework.http.ResponseEntity;
 import java.util.List;
 import java.util.Optional;
 
-import static javax.swing.text.html.parser.DTDConstants.ID;
-import static javax.swing.text.html.parser.DTDConstants.NAME;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.when;
-import static tools.jackson.databind.jsonFormatVisitors.JsonValueFormat.EMAIL;
 
 
 @SpringBootTest
@@ -37,6 +36,7 @@ class UserControllerTest {
 
     private UserDtoResposta userDtoResposta;
     private User user;
+    private UserDto userDto;
 
     @BeforeEach
     void setUp() {
@@ -72,12 +72,18 @@ class UserControllerTest {
         assertEquals(userDtoResposta.getNome(), response.getBody().get(0).getNome());
         assertEquals(userDtoResposta.getEmail(), response.getBody().get(0).getEmail());
 
-
-
     }
 
     @Test
     void save() {
+
+        when(userServiceImple.create(any(UserDto.class))).thenReturn(userDtoResposta);
+
+        ResponseEntity<UserDtoResposta> response = userController.save(userDto);
+
+        assertNotNull(response);
+        assertEquals(HttpStatus.CREATED, response.getStatusCode());
+        assertEquals(userDtoResposta, response.getBody());
     }
 
     @Test
@@ -99,8 +105,9 @@ class UserControllerTest {
 
         Optional<User> optionalUser = Optional.of(user);
 
-
         userDtoResposta = new UserDtoResposta(user.getNome(), user.getEmail());
+        userDto = new UserDto("torres", 123, "torresthallys@gmail.com");
+
     }
 
 

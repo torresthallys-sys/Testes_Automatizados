@@ -25,7 +25,7 @@ public class UserServiceImple implements UserService {
     public UserDtoResposta findById(Integer id) {
         Optional<User> user = userRepository.findById(id);
         return user.map(u -> new UserDtoResposta(u.getNome(), u.getEmail()))
-                    .orElseThrow(() -> new ObjectNotFoundExpetion("Objeto não encontrado"));
+                .orElseThrow(() -> new ObjectNotFoundExpetion("Objeto não encontrado"));
     }
 
     @Override
@@ -35,9 +35,10 @@ public class UserServiceImple implements UserService {
                 .collect(Collectors.toList());
     }
 
+
     @Override
-    public UserDtoResposta create (UserDto userDto) {
-       Optional<User> user = userRepository.findByEmail(userDto.email());
+    public UserDtoResposta create(UserDto userDto) {
+        Optional<User> user = userRepository.findByEmail(userDto.email());
 
         if (user.isPresent()) {
             throw new Email_already_registered("Email ja cadastrado");
@@ -53,7 +54,8 @@ public class UserServiceImple implements UserService {
         return new UserDtoResposta(userDto.nome(), userDto.email());
     }
 
-    public UserDtoResposta update (UserDto userDto, Integer id) {
+
+    public UserDtoResposta update(UserDto userDto, Integer id) {
 
         User user = userRepository.findById(id).orElseThrow(() -> new ObjectNotFoundExpetion("Objeto não encontrado"));
         user.setNome(userDto.nome());
@@ -64,6 +66,7 @@ public class UserServiceImple implements UserService {
 
         return new UserDtoResposta(user.getNome(), user.getEmail());
     }
+
     public UserDtoResposta delete(Integer id) {
 
         User user = userRepository.findById(id).orElseThrow(() -> new ObjectNotFoundExpetion("Objeto não encontrado"));
