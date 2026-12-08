@@ -1,9 +1,9 @@
 package com.example.testes.teste_automatizado.resources;
 
 import com.example.testes.teste_automatizado.Services.Imple.UserServiceImple;
-import com.example.testes.teste_automatizado.domain.Dto.UserDto;
 import com.example.testes.teste_automatizado.domain.Dto.UserDtoResposta;
 import com.example.testes.teste_automatizado.domain.User;
+import jakarta.validation.constraints.Email;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -13,19 +13,23 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
+import java.util.List;
 import java.util.Optional;
 
+import static javax.swing.text.html.parser.DTDConstants.ID;
+import static javax.swing.text.html.parser.DTDConstants.NAME;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.when;
+import static tools.jackson.databind.jsonFormatVisitors.JsonValueFormat.EMAIL;
 
 
 @SpringBootTest
-class UserResoucesTest {
+class UserControllerTest {
 
     @InjectMocks
-    private UserResouces userResouces;
+    private UserController userController;
 
     @Mock
     private UserServiceImple userServiceImple;
@@ -45,7 +49,7 @@ class UserResoucesTest {
 
         when(userServiceImple.findById(anyInt())).thenReturn(userDtoResposta);
 
-        ResponseEntity<UserDtoResposta> response = userResouces.findById(1);
+        ResponseEntity<UserDtoResposta> response = userController.findById(1);
 
         assertNotNull(response);
         assertNotNull(response.getBody());
@@ -56,6 +60,20 @@ class UserResoucesTest {
 
     @Test
     void findAll() {
+
+        when(userServiceImple.findAll()).thenReturn(List.of(userDtoResposta));
+
+        ResponseEntity<List<UserDtoResposta>> response = userController.findAll();
+
+        assertNotNull(response);
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(List.of(userDtoResposta), response.getBody());
+        assertEquals(1, response.getBody().size());
+        assertEquals(userDtoResposta.getNome(), response.getBody().get(0).getNome());
+        assertEquals(userDtoResposta.getEmail(), response.getBody().get(0).getEmail());
+
+
+
     }
 
     @Test

@@ -12,7 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping(value = "/users")
-public class UserResouces {
+public class UserController {
 
     @Autowired
     private UserServiceImple userService;
