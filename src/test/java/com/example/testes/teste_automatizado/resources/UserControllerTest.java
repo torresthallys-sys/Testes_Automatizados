@@ -4,7 +4,6 @@ import com.example.testes.teste_automatizado.Services.Imple.UserServiceImple;
 import com.example.testes.teste_automatizado.domain.Dto.UserDto;
 import com.example.testes.teste_automatizado.domain.Dto.UserDtoResposta;
 import com.example.testes.teste_automatizado.domain.User;
-import jakarta.validation.constraints.Email;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -21,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 
 @SpringBootTest
@@ -89,9 +88,9 @@ class UserControllerTest {
     @Test
     void update() {
 
-        when(userServiceImple.update(userDto,1)).thenReturn(userDtoResposta);
+        when(userServiceImple.update(userDto, 1)).thenReturn(userDtoResposta);
 
-        ResponseEntity<String> response = userController.update(1,userDto);
+        ResponseEntity<String> response = userController.update(1, userDto);
 
         assertNotNull(response);
         assertNotNull(response.getBody());
@@ -99,30 +98,21 @@ class UserControllerTest {
         assertEquals("Usuario atualizado com sucesso", response.getBody());
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     }
 
     @Test
     void delete() {
+
+        when(userServiceImple.delete(1)).thenReturn(userDtoResposta);
+
+        ResponseEntity<String> response = userController.delete(1);
+
+        assertNotNull(response);
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals("Usuario deletado com sucesso", response.getBody());
+        verify(userServiceImple, times(1)).delete(1);
+
+
     }
 
     private void startuser() {
