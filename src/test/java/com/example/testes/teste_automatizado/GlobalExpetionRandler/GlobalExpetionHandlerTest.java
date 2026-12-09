@@ -1,5 +1,6 @@
 package com.example.testes.teste_automatizado.GlobalExpetionRandler;
 
+import com.example.testes.teste_automatizado.exeptions.Email_already_registered;
 import com.example.testes.teste_automatizado.exeptions.EstandarError.EstandarError;
 import com.example.testes.teste_automatizado.exeptions.ObjectNotFoundExpetion;
 import org.junit.jupiter.api.BeforeEach;
@@ -29,7 +30,7 @@ class GlobalExpetionHandlerTest {
     void objectNotFound() {
 
         ResponseEntity<EstandarError> response = globalExpetionHandler.ObjectNotFound(new ObjectNotFoundExpetion
-                ("Objeto não encontrado"),new MockHttpServletRequest());
+                ("Objeto não encontrado"), new MockHttpServletRequest());
         assertNotNull(response);
         assertNotNull(response.getBody());
 
@@ -38,11 +39,22 @@ class GlobalExpetionHandlerTest {
 
         assertEquals(EstandarError.class, response.getBody().getClass());
         assertEquals("Objeto não encontrado", response.getBody().getError());
-
-
     }
 
     @Test
     void emailAlreadyRegistered() {
+
+        ResponseEntity<EstandarError> response = globalExpetionHandler.emailAlreadyRegistered(new Email_already_registered
+                ("Email já registrado"), new MockHttpServletRequest());
+        assertNotNull(response);
+        assertNotNull(response.getBody());
+
+        assertEquals(409, response.getBody().getStatus());
+        assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
+
+        assertEquals(EstandarError.class, response.getBody().getClass());
+        assertEquals("Email já registrado", response.getBody().getError());
+
+
     }
 }
