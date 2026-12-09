@@ -88,6 +88,37 @@ class UserControllerTest {
 
     @Test
     void update() {
+
+        when(userServiceImple.update(userDto,1)).thenReturn(userDtoResposta);
+
+        ResponseEntity<String> response = userController.update(1,userDto);
+
+        assertNotNull(response);
+        assertNotNull(response.getBody());
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals("Usuario atualizado com sucesso", response.getBody());
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 
     @Test
