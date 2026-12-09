@@ -53,7 +53,7 @@ public class UserServiceImple implements UserService {
         return new UserDtoResposta(userDto.nome(), userDto.email());
     }
 
-
+    @Override
     public UserDtoResposta update(UserDto userDto, Integer id) {
 
         User user = userRepository.findById(id).orElseThrow(() -> new ObjectNotFoundExpetion("Objeto não encontrado"));
@@ -66,6 +66,7 @@ public class UserServiceImple implements UserService {
         return new UserDtoResposta(user.getNome(), user.getEmail());
     }
 
+    @Override
     public UserDtoResposta delete(Integer id) {
 
         User user = userRepository.findById(id).orElseThrow(() -> new ObjectNotFoundExpetion("Objeto não encontrado"));

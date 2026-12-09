@@ -1,4 +1,4 @@
-package com.example.testes.teste_automatizado.resources;
+package com.example.testes.teste_automatizado.Controller;
 
 
 import com.example.testes.teste_automatizado.Services.Imple.UserServiceImple;

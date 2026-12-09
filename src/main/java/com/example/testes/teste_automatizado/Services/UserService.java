@@ -11,6 +11,7 @@ public interface UserService {
     List<UserDtoResposta> findAll();
     UserDtoResposta create(UserDto userDto);
     UserDtoResposta update(UserDto userDto, Integer id);
+    UserDtoResposta delete(Integer id);
 
 
 }
